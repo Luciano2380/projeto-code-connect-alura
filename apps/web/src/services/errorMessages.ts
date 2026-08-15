@@ -21,3 +21,22 @@ export function getSignupErrorMessage(error: unknown): string {
   }
   return UNEXPECTED_ERROR
 }
+
+export function getPostsErrorMessage(error: unknown): string {
+  if (axios.isAxiosError(error)) {
+    if (!error.response) return CONNECTION_ERROR
+    if (error.response.status === 404) return 'Post não encontrado'
+    if (error.response.status === 401) return 'Você precisa estar logado para fazer isso'
+    if (error.response.status === 400) return VALIDATION_ERROR
+  }
+  return UNEXPECTED_ERROR
+}
+
+export function getCommentErrorMessage(error: unknown): string {
+  if (axios.isAxiosError(error)) {
+    if (!error.response) return CONNECTION_ERROR
+    if (error.response.status === 401) return 'Você precisa estar logado para comentar'
+    if (error.response.status === 400) return VALIDATION_ERROR
+  }
+  return UNEXPECTED_ERROR
+}
