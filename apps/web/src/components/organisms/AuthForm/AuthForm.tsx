@@ -5,6 +5,7 @@ import { Divider } from '../../atoms/Divider'
 import { FormField } from '../../molecules/FormField'
 import { SocialLoginGroup } from '../../molecules/SocialLoginGroup'
 import { AuthFooter } from '../../molecules/AuthFooter'
+import type { AuthFooterLinkIcon } from '../../molecules/AuthFooter'
 
 export interface AuthFieldConfig {
   id: string
@@ -16,6 +17,7 @@ export interface AuthFooterConfig {
   message?: string
   linkText?: string
   linkHref?: string
+  linkIcon?: AuthFooterLinkIcon
 }
 
 interface AuthFormProps {
@@ -28,10 +30,14 @@ interface AuthFormProps {
   showRememberMe?: boolean
   rememberMe?: boolean
   onRememberMeChange?: (checked: boolean) => void
+  showForgotPassword?: boolean
   forgotPasswordHref?: string
   footerProps?: AuthFooterConfig
   onGithubClick?: () => void
   onGoogleClick?: () => void
+  errorMessage?: string
+  infoMessage?: string
+  isSubmitting?: boolean
 }
 
 export function AuthForm({
@@ -44,10 +50,14 @@ export function AuthForm({
   showRememberMe = true,
   rememberMe = false,
   onRememberMeChange,
+  showForgotPassword = true,
   forgotPasswordHref = '#',
   footerProps,
   onGithubClick,
   onGoogleClick,
+  errorMessage,
+  infoMessage,
+  isSubmitting = false,
 }: AuthFormProps) {
   return (
     <div className="flex flex-col justify-center h-full px-10 py-10 gap-6">
@@ -73,24 +83,37 @@ export function AuthForm({
 
         {/* Remember me + Forgot password */}
         {showRememberMe && (
-          <div className="flex items-center justify-between">
+          <div className={showForgotPassword ? 'flex items-center justify-between' : 'flex items-center'}>
             <Checkbox
               id="remember-me"
               label="Lembrar-me"
               checked={rememberMe}
               onChange={onRememberMeChange ?? (() => {})}
             />
-            <a
-              href={forgotPasswordHref}
-              className="text-xs text-cc-muted hover:text-cc-accent transition-colors duration-200"
-            >
-              Esqueci a senha
-            </a>
+            {showForgotPassword && (
+              <a
+                href={forgotPasswordHref}
+                className="text-xs text-cc-muted hover:text-cc-accent transition-colors duration-200"
+              >
+                Esqueci a senha
+              </a>
+            )}
           </div>
         )}
 
-        <Button type="submit" variant="primary" showArrow className="mt-1">
-          {submitLabel}
+        {errorMessage && (
+          <p className="text-sm text-cc-error" role="alert">
+            {errorMessage}
+          </p>
+        )}
+        {!errorMessage && infoMessage && (
+          <p className="text-sm text-cc-accent" role="status">
+            {infoMessage}
+          </p>
+        )}
+
+        <Button type="submit" variant="primary" showArrow className="mt-1" disabled={isSubmitting}>
+          {isSubmitting ? 'Enviando...' : submitLabel}
         </Button>
       </form>
 

@@ -8,8 +8,15 @@
   --color-cc-border: #2D4A54;
   --color-cc-text: #FFFFFF;
   --color-cc-muted: #9CA3AF;
+  --color-cc-error: #FF6B6B;
+
+  --color-cc-panel: #171D1F;
+  --color-cc-gray: #888888;
+  --color-cc-chip: #BCBCBC;
+  --color-cc-offwhite: #E1E1E1;
 
   --font-sans: 'Inter', system-ui, sans-serif;
+  --font-prompt: 'Prompt', system-ui, sans-serif;
 }
 
 *, *::before, *::after {
@@ -27,7 +34,16 @@ body {
 
 #root {
   min-height: 100svh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
 }
