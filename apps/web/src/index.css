@@ -8,6 +8,7 @@
   --color-cc-border: #2D4A54;
   --color-cc-text: #FFFFFF;
   --color-cc-muted: #9CA3AF;
+  --color-cc-error: #FF6B6B;
 
   --font-sans: 'Inter', system-ui, sans-serif;
 }

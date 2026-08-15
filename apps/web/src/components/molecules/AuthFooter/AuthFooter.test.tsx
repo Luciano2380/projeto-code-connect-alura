@@ -14,4 +14,12 @@ describe('AuthFooter', () => {
     expect(screen.getByText('Já tem conta?')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /faça login/i })).toHaveAttribute('href', '/login')
   })
+
+  it('renders a custom link icon', () => {
+    render(<AuthFooter linkIcon={{ src: '/login.png', alt: 'ícone de login', width: 20, height: 18 }} />)
+    const icon = screen.getByAltText('ícone de login')
+    expect(icon).toHaveAttribute('src', '/login.png')
+    expect(icon).toHaveAttribute('width', '20')
+    expect(icon).toHaveAttribute('height', '18')
+  })
 })
