@@ -29,7 +29,7 @@ describe('AuthForm', () => {
 
   it('renders submit button', () => {
     render(<AuthForm title="Login" subtitle="" fields={FIELDS} onSubmit={vi.fn()} submitLabel="Entrar" />)
-    expect(screen.getByRole('button', { name: /entrar/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Entrar' })).toBeInTheDocument()
   })
 
   it('renders social login buttons', () => {
